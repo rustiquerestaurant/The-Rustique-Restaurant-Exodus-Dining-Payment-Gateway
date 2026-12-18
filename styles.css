@@ -1,0 +1,434 @@
+:root {
+  --bg-cream: #FAF5EB;
+  --bg-card: rgba(249, 246, 238, 0.90);
+  --bg-card-featured: rgba(255, 253, 248, 0.94);
+  --espresso-deep: #2B1B17;
+  --espresso-soft: #4B3621;
+  --gold: #C5A059;
+  --gold-dark: #A6823E;
+  --gold-light: #DFC384;
+  --border-soft: rgba(75, 54, 33, 0.16);
+  --border-gold: rgba(197, 160, 89, 0.55);
+  --shadow-card: 0 14px 36px rgba(27, 16, 12, 0.22);
+  --shadow-btn: 0 8px 20px rgba(43, 27, 23, 0.25);
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --success: #1E6B45;
+  --success-bg: #E8F5EE;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  color: var(--espresso-deep);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Animated Dining Room Background (Gentle, Non-Zoomed) ===== */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--espresso-deep);
+}
+
+.bg-motion {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: bgVideoPan 24s ease-in-out infinite alternate;
+}
+
+.bg-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+  filter: saturate(1.05) contrast(1.04) brightness(0.80);
+  will-change: transform;
+  animation: bgVideoZoom 18s ease-in-out infinite alternate;
+}
+
+.bg-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at top center, rgba(250, 245, 235, 0.28), rgba(43, 27, 23, 0.40) 75%),
+    linear-gradient(180deg, rgba(250, 245, 235, 0.25) 0%, rgba(43, 27, 23, 0.50) 100%);
+}
+
+@keyframes bgVideoPan {
+  0% { transform: translate3d(-1.2%, -0.8%, 0); }
+  100% { transform: translate3d(1.2%, 0.8%, 0); }
+}
+
+@keyframes bgVideoZoom {
+  0% { transform: scale(1.03); }
+  100% { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-motion,
+  .bg-photo {
+    animation: none;
+    transform: none;
+  }
+}
+
+/* ===== Main Container ===== */
+.container {
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Header ===== */
+.header {
+  text-align: center;
+  padding: 20px 16px 16px;
+  background: rgba(250, 245, 235, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.logo-wrap {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--espresso-soft));
+  box-shadow: 0 8px 22px rgba(43, 27, 23, 0.24);
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  background-color: #F9F6EE;
+  border: 2px solid var(--bg-cream);
+}
+
+.brand-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--espresso-deep);
+  line-height: 1.15;
+}
+
+.brand-subtitle {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  color: var(--espresso-soft);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.gold-rule {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* ===== Cards ===== */
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-featured {
+  border: 1.5px solid var(--border-gold);
+  background: var(--bg-card-featured);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-featured::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--espresso-deep), var(--gold), var(--espresso-deep));
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.step-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-dark);
+}
+
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(197, 160, 89, 0.18);
+  color: var(--espresso-deep);
+  border: 1px solid rgba(197, 160, 89, 0.42);
+  white-space: nowrap;
+}
+
+.card-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--espresso-deep);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 0.86rem;
+  color: var(--espresso-soft);
+  margin-bottom: 16px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 18px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2B1B17 0%, #3E2720 100%);
+  color: #FAF5EB;
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #3A251F 0%, #4E3229 100%);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--espresso-deep);
+  border: 1px solid rgba(75, 54, 33, 0.28);
+  min-height: 46px;
+  font-size: 0.9rem;
+}
+
+.btn-secondary:hover {
+  background: #F4EDE2;
+}
+
+.btn-secondary.copied {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #1F5C3B 0%, #16482D 100%);
+  color: #FAF5EB;
+  box-shadow: 0 6px 16px rgba(22, 72, 45, 0.26);
+}
+
+.btn-whatsapp:hover {
+  background: linear-gradient(135deg, #246A44 0%, #1B5636 100%);
+}
+
+/* ===== Payment Method Logos Strip ===== */
+.payment-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(75, 54, 33, 0.14);
+}
+
+.pay-logo-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 54px;
+  padding: 4px 10px;
+  background: #FFFFFF;
+  border: 1px solid rgba(75, 54, 33, 0.14);
+  border-radius: 7px;
+  box-shadow: 0 2px 6px rgba(43, 27, 23, 0.06);
+}
+
+.pay-logo-chip svg {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+.helper-note {
+  margin-top: 10px;
+  font-size: 0.78rem;
+  color: var(--espresso-soft);
+  text-align: center;
+}
+
+/* ===== Bank Details Box ===== */
+.bank-box {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.88rem;
+  border-bottom: 1px dashed rgba(75, 54, 33, 0.14);
+  padding-bottom: 8px;
+}
+
+.bank-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bank-label {
+  color: var(--espresso-soft);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.bank-value {
+  color: var(--espresso-deep);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+
+.bank-value.mono {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  font-size: 1rem;
+  color: var(--espresso-deep);
+}
+
+.remark-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--gold);
+  background: rgba(197, 160, 89, 0.14);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.8rem;
+  color: var(--espresso-deep);
+}
+
+/* ===== Trust & Footer ===== */
+.footer {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--espresso-soft);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(250, 245, 235, 0.88);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-card);
+}
+
+.footer .security-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--espresso-deep);
+}
+
+.footer a {
+  color: var(--espresso-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-weight: 500;
+}
+
+.footer a:hover {
+  color: var(--espresso-deep);
+}s
