@@ -6,6 +6,8 @@
   <title>Pay | The Rustique Restaurant</title>
   <meta name="description" content="Secure digital checkout for The Rustique Restaurant. Pay by Card, Apple Pay, Google Pay, or direct local bank transfer." />
   <meta name="theme-color" content="#2B1B17" />
+  <link rel="icon" type="image/jpeg" href="IMG_3964_beb93e.jpeg?v=2" />
+  <link rel="apple-touch-icon" href="IMG_3964_beb93e.jpeg?v=2" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
 
@@ -610,7 +612,7 @@
     }
 
     .admin-field textarea {
-      min-height: 98px;
+      min-height: 132px;
       resize: vertical;
       font-size: 0.8rem;
       line-height: 1.45;
@@ -714,7 +716,7 @@
     <!-- Brand Header + Dynamic Bill Summary (Guest Mode Only) -->
     <header class="brand-card animate-rise delay-1 guest-only">
       <div class="logo-ring">
-        <img id="brandLogo" src="IMG_3964_beb93e.jpeg" alt="The Rustique Restaurant Logo" class="logo-img" />
+        <img id="brandLogo" src="IMG_3964_beb93e.jpeg?v=2" alt="The Rustique Restaurant Logo" class="logo-img" />
       </div>
       <span class="eyebrow">Nuwara Eliya</span>
       <h1 class="brand-title">The Rustique Restaurant</h1>
@@ -894,7 +896,7 @@
 
     const CONFIG = Object.freeze({
       restaurantName: "The Rustique Restaurant",
-      logoFile: "IMG_3964_beb93e.jpeg",
+      logoFile: "IMG_3964_beb93e.jpeg?v=2",
       backgroundFile: "bg.jpg",
       customDomainUrl: "https://www.therustiquerestaurant.com/",
       checkoutBaseUrl: "https://pay.therustiquerestaurant.com/",
@@ -1050,10 +1052,10 @@
       }
 
       // Guest WhatsApp receipt button
-      const receiptParts = ["Hello The Rustique Restaurant, I have completed a payment."];
-      if (rawGuest) receiptParts.push("Guest Name: " + rawGuest);
-      if (formattedAmt) receiptParts.push("Amount: " + formattedAmt);
-      receiptParts.push("Attaching my receipt for verification.");
+      const receiptParts = ["Warm greetings from The Rustique Restaurant! ✨ I've just completed my payment."];
+      if (rawGuest) receiptParts.push("Guest: " + rawGuest + " 🌿");
+      if (formattedAmt) receiptParts.push("Amount: " + formattedAmt + " 💳");
+      receiptParts.push("Attaching my receipt here for your kind verification. Thank you so much! 🙏");
       document.getElementById("whatsappBtn").href =
         "https://wa.me/" + CONFIG.whatsappNumber.replace(/\D/g, "") + "?text=" + encodeURIComponent(receiptParts.join("\n"));
 
@@ -1108,25 +1110,26 @@
           const finalUrl = url.toString();
           adminOutput.textContent = finalUrl;
 
-          const greeting = guest ? "Hello " + guest + "," : "Hello,";
-          const amountLine = amtFormatted ? "Amount Due: " + amtFormatted : "Payment Link:";
+          const greeting = guest ? "Warm greetings, " + guest + "! ✨" : "Warm greetings! ✨";
+          const amountLine = amtFormatted ? "💰 Amount Due: " + amtFormatted : "💰 Payment Link Ready";
           const message = [
             greeting,
             "",
-            "Here is your secure checkout link for The Rustique Restaurant:",
-            finalUrl,
+            "It was an absolute pleasure hosting you at The Rustique Restaurant in Nuwara Eliya! 🏔️🍽️",
             amountLine,
+            "🔗 Checkout Link: " + finalUrl,
             "",
-            "You can pay by Card/Apple Pay/Google Pay or Bank of Ceylon transfer (0093011603 - S A Perera). Please include your name in the transfer note."
+            "You can settle anytime via Card, Apple Pay, or Google Pay, or by Bank of Ceylon transfer (0093011603 — S A Perera, Nuwara Eliya). Kindly include your name in the transfer note and share your slip here if needed. 💛",
+            "",
+            "Warmest regards,",
+            "The Rustique Restaurant 🌿"
           ].join("\n");
 
           guestTemplateText.value = message;
 
-          // Opens WhatsApp share/picker with pre-filled message
           sendWhatsAppTemplateBtn.href = "https://wa.me/?text=" + encodeURIComponent(message);
 
-          // Opens default mail app with subject & pre-filled body
-          const subject = encodeURIComponent("Payment Link - The Rustique Restaurant");
+          const subject = encodeURIComponent("Your Checkout Link — The Rustique Restaurant ✨");
           sendEmailTemplateBtn.href = "mailto:?subject=" + subject + "&body=" + encodeURIComponent(message);
 
           if (qrBox.classList.contains("is-visible")) {
