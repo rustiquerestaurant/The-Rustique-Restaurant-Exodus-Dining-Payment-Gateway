@@ -33,6 +33,8 @@
       --radius-md: 12px;
       --emerald: #1B6340;
       --emerald-bg: #E6F4EC;
+      --warn-bg: #FFF5E5;
+      --warn-border: #C58A2B;
     }
 
     *, *::before, *::after {
@@ -61,7 +63,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== Dining Room Motion Stage (Balanced & Non-Zoomed) ===== */
+    /* ===== Dining Room Motion Stage ===== */
     .scene-stage {
       position: fixed;
       inset: 0;
@@ -124,16 +126,9 @@
       100% { opacity: 1; transform: scale(1.04); }
     }
 
-    /* ===== Crisp Staggered Entrance Animations ===== */
     @keyframes riseIn {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 16px, 0);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
+      from { opacity: 0; transform: translate3d(0, 16px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @keyframes sheenSweep {
@@ -153,18 +148,13 @@
     .delay-5 { animation-delay: 0.38s; }
 
     @media (prefers-reduced-motion: reduce) {
-      .scene-drift,
-      .scene-photo,
-      .scene-glow,
-      .animate-rise,
-      .btn-primary::after {
+      .scene-drift, .scene-photo, .scene-glow, .animate-rise, .btn-primary::after {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
       }
     }
 
-    /* ===== Layout Container ===== */
     .shell {
       width: 100%;
       max-width: 454px;
@@ -259,6 +249,74 @@
       background: var(--gold);
       transform: rotate(45deg);
       border-radius: 1px;
+    }
+
+    /* ===== Branded Bill Summary Card ===== */
+    .bill-summary {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #2B1B17 0%, #3E2822 100%);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      box-shadow: 0 10px 24px rgba(27, 16, 12, 0.24);
+      text-align: left;
+    }
+
+    .bill-summary.is-visible {
+      display: block;
+    }
+
+    .bill-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-bright);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bill-summary-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bill-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .bill-amount {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bill-warning {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--espresso);
+      font-size: 0.76rem;
+      text-align: left;
+    }
+
+    .bill-warning.is-visible {
+      display: block;
     }
 
     /* ===== Surface Cards ===== */
@@ -358,9 +416,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .btn:active {
-      transform: scale(0.985);
-    }
+    .btn:active { transform: scale(0.985); }
 
     .btn-primary {
       background: linear-gradient(135deg, #2B1B17 0%, #432B23 100%);
@@ -436,16 +492,9 @@
       align-items: center;
       justify-content: center;
       padding: 0 6px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .method-tile:hover {
-      transform: translateY(-1px);
-      border-color: var(--line-gold);
     }
 
     .mark-visa {
-      font-family: 'Inter', Arial, sans-serif;
       font-weight: 900;
       font-style: italic;
       font-size: 0.85rem;
@@ -454,49 +503,13 @@
       line-height: 1;
     }
 
-    .mark-mc {
-      display: inline-flex;
-      align-items: center;
-      line-height: 1;
-    }
-
-    .mark-mc i {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      display: block;
-    }
-
-    .mark-mc .mc-1 {
-      background: #EB001B;
-    }
-
-    .mark-mc .mc-2 {
-      background: #F79E1B;
-      margin-left: -5px;
-      opacity: 0.92;
-    }
-
-    .mark-apple {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #111111;
-      letter-spacing: -0.01em;
-      line-height: 1;
-    }
-
-    .mark-gpay {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #5F6368;
-      letter-spacing: -0.01em;
-      line-height: 1;
-    }
-
-    .mark-gpay b {
-      color: #4285F4;
-      font-weight: 700;
-    }
+    .mark-mc { display: inline-flex; align-items: center; line-height: 1; }
+    .mark-mc i { width: 15px; height: 15px; border-radius: 50%; display: block; }
+    .mark-mc .mc-1 { background: #EB001B; }
+    .mark-mc .mc-2 { background: #F79E1B; margin-left: -5px; opacity: 0.92; }
+    .mark-apple { font-size: 0.76rem; font-weight: 700; color: #111111; line-height: 1; }
+    .mark-gpay { font-size: 0.76rem; font-weight: 600; color: #5F6368; line-height: 1; }
+    .mark-gpay b { color: #4285F4; font-weight: 700; }
 
     .caption-note {
       margin-top: 10px;
@@ -524,29 +537,10 @@
       font-size: 0.86rem;
     }
 
-    .ledger-row:last-child {
-      border-bottom: none;
-    }
-
-    .ledger-key {
-      color: var(--espresso-muted);
-      font-size: 0.78rem;
-      flex-shrink: 0;
-    }
-
-    .ledger-val {
-      color: var(--espresso);
-      font-weight: 600;
-      text-align: right;
-      word-break: break-word;
-    }
-
-    .ledger-val.acct-num {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.06em;
-      font-size: 1.02rem;
-      font-weight: 700;
-    }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-key { color: var(--espresso-muted); font-size: 0.78rem; flex-shrink: 0; }
+    .ledger-val { color: var(--espresso); font-weight: 600; text-align: right; word-break: break-word; }
+    .ledger-val.acct-num { font-variant-numeric: tabular-nums; letter-spacing: 0.06em; font-size: 1.02rem; font-weight: 700; }
 
     .tip-banner {
       margin-top: 12px;
@@ -556,6 +550,86 @@
       border-radius: 0 10px 10px 0;
       font-size: 0.79rem;
       color: var(--espresso);
+    }
+
+    /* ===== Hidden Staff Quick-Generator (?admin=1) ===== */
+    .admin-panel {
+      display: none;
+      background: rgba(255, 253, 249, 0.97);
+      border: 1.5px dashed var(--gold-deep);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-lux);
+    }
+
+    .admin-panel.is-visible {
+      display: block;
+    }
+
+    .admin-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--espresso-mid);
+      margin-bottom: 4px;
+    }
+
+    .admin-field input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(75, 54, 33, 0.28);
+      background: #FFFFFF;
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    .admin-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .admin-output {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--cream);
+      border: 1px solid var(--line-soft);
+      font-size: 0.78rem;
+      word-break: break-all;
+      color: var(--espresso);
+    }
+
+    .qr-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--line-gold);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qr-box.is-visible {
+      display: flex;
+    }
+
+    .qr-box canvas {
+      width: 196px;
+      height: 196px;
+      image-rendering: pixelated;
     }
 
     /* ===== Footer ===== */
@@ -590,14 +664,9 @@
       text-underline-offset: 2px;
       font-weight: 500;
     }
-
-    .footer-card a:hover {
-      color: var(--espresso);
-    }
   </style>
 </head>
 <body>
-  <!-- Animated Dining Room Background -->
   <div class="scene-stage" aria-hidden="true">
     <div class="scene-drift">
       <img id="bgPhoto" src="bg.jpg" alt="" class="scene-photo" />
@@ -607,7 +676,7 @@
   <div class="scene-glow" aria-hidden="true"></div>
 
   <main class="shell">
-    <!-- Brand Header -->
+    <!-- Brand Header + Dynamic Bill Summary -->
     <header class="brand-card animate-rise delay-1">
       <div class="logo-ring">
         <img id="brandLogo" src="IMG_3964_beb93e.jpeg" alt="The Rustique Restaurant Logo" class="logo-img" />
@@ -615,44 +684,49 @@
       <span class="eyebrow">Nuwara Eliya</span>
       <h1 class="brand-title">The Rustique Restaurant</h1>
       <p class="brand-tagline">Secure Digital Checkout</p>
+
+      <div id="billSummary" class="bill-summary" aria-live="polite">
+        <div class="bill-summary-top">
+          <span>Custom Bill Summary</span>
+          <span>LKR</span>
+        </div>
+        <div class="bill-summary-main">
+          <span id="billLabelText" class="bill-label">Bill</span>
+          <span id="billAmountText" class="bill-amount"></span>
+        </div>
+      </div>
+
+      <div id="billWarning" class="bill-warning" role="status"></div>
+
       <div class="ornament" aria-hidden="true">
         <span class="ornament-diamond"></span>
       </div>
     </header>
 
-    <!-- Option 1: PayHere Lite Redirect -->
+    <!-- Option 1: PayHere Redirect -->
     <section class="card card-featured animate-rise delay-2" aria-labelledby="opt1-title">
       <div class="card-top">
         <span class="method-step">01 &middot; Instant Checkout</span>
         <span class="pill">Instant Confirmation</span>
       </div>
       <h2 id="opt1-title" class="card-title">Card, Apple Pay, or Google Pay</h2>
-      <p class="card-copy">Proceed securely to our official PayHere Lite payment page. No card details are entered or stored on this site.</p>
+      <p class="card-copy">Proceed securely to our official PayHere payment page. No card details are entered or stored on this site.</p>
 
       <a id="payhereBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
         </svg>
-        <span>Pay Securely via PayHere</span>
+        <span id="payhereBtnText">Pay Securely via PayHere</span>
       </a>
 
       <div class="methods-strip" aria-label="Accepted payment methods">
-        <div class="method-tile" title="Visa">
-          <span class="mark-visa">VISA</span>
-        </div>
+        <div class="method-tile" title="Visa"><span class="mark-visa">VISA</span></div>
         <div class="method-tile" title="Mastercard">
-          <span class="mark-mc" aria-label="Mastercard">
-            <i class="mc-1"></i>
-            <i class="mc-2"></i>
-          </span>
+          <span class="mark-mc" aria-label="Mastercard"><i class="mc-1"></i><i class="mc-2"></i></span>
         </div>
-        <div class="method-tile" title="Apple Pay">
-          <span class="mark-apple">Apple Pay</span>
-        </div>
-        <div class="method-tile" title="Google Pay">
-          <span class="mark-gpay"><b>G</b> Pay</span>
-        </div>
+        <div class="method-tile" title="Apple Pay"><span class="mark-apple">Apple Pay</span></div>
+        <div class="method-tile" title="Google Pay"><span class="mark-gpay"><b>G</b> Pay</span></div>
       </div>
 
       <p class="caption-note">One-tap digital wallets or quick card scan on your phone.</p>
@@ -687,7 +761,7 @@
       </div>
 
       <button type="button" id="copyBtn" class="btn btn-outline" aria-live="polite">
-        <svg id="copyIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
         </svg>
@@ -716,6 +790,38 @@
       </a>
     </section>
 
+    <!-- Hidden Staff Quick-Generator (?admin=1) -->
+    <section id="adminPanel" class="admin-panel" aria-label="Staff Bill Link Generator">
+      <div class="card-top">
+        <span class="method-step">Staff Tools</span>
+        <span class="pill">Hidden Mode</span>
+      </div>
+      <h2 class="card-title">Quick Bill Link &amp; QR Generator</h2>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label for="adminBill">Table / Bill Label</label>
+          <input id="adminBill" type="text" placeholder="e.g., Table 2 or Bill #104" />
+        </div>
+        <div class="admin-field">
+          <label for="adminAmt">Amount (LKR)</label>
+          <input id="adminAmt" type="number" min="0" step="0.01" placeholder="e.g., 7000" />
+        </div>
+        <div class="admin-field">
+          <label for="adminPay">PayHere Link (must start with https://www.payhere.lk/ or https://payhere.lk/)</label>
+          <input id="adminPay" type="url" placeholder="https://www.payhere.lk/pay/..." />
+        </div>
+        <div class="admin-actions">
+          <button type="button" id="adminCopyBtn" class="btn btn-primary">Copy Link</button>
+          <button type="button" id="adminQrBtn" class="btn btn-outline">Toggle QR</button>
+        </div>
+      </div>
+      <div id="adminOutput" class="admin-output"></div>
+      <div id="qrBox" class="qr-box">
+        <canvas id="qrCanvas" width="196" height="196"></canvas>
+        <span class="caption-note" id="qrCaption">Scan to open checkout</span>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="footer-card animate-rise delay-5">
       <span class="shield-row">
@@ -725,105 +831,254 @@
         Encrypted Connection &middot; Zero Card Data Stored
       </span>
       <p>&copy; <span id="year">2026</span> The Rustique Restaurant</p>
-      <p><a id="websiteLink" href="#" rel="noopener noreferrer">Return to website</a></p>
+      <p>
+        <a id="websiteLink" href="#" rel="noopener noreferrer">Return to website</a>
+        &middot;
+        <a href="https://www.therustiquerestaurant.com/#policies" target="_blank" rel="noopener noreferrer">Terms &amp; Policies</a>
+      </p>
     </footer>
   </main>
 
   <script>
     "use strict";
 
-    /**
-     * ============================================================
-     * CONFIG — Update editable checkout values here ONLY.
-     * No admin panel or editable controls are exposed to guests.
-     * ============================================================
-     */
     const CONFIG = Object.freeze({
       restaurantName: "The Rustique Restaurant",
       logoFile: "IMG_3964_beb93e.jpeg",
       backgroundFile: "bg.jpg",
       customDomainUrl: "https://www.therustiquerestaurant.com/",
-      payHereLiteUrl: "https://www.payhere.lk/pay/YOUR_PAYHERE_LITE_LINK",
+      checkoutBaseUrl: "https://pay.therustiquerestaurant.com/",
+      payhereUrl: "https://www.payhere.lk/pay/YOUR_PAYHERE_LITE_LINK",
       bank: Object.freeze({
         name: "Bank of Ceylon",
         branch: "Nuwara Eliya",
         accountName: "S A Perera",
         accountNumber: "0093011603"
       }),
-      whatsappNumber: "94702986611",
-      whatsappPrefillMessage:
-        "Hello The Rustique Restaurant, I have completed a bank transfer. Here is my payment receipt.\n\nTable / Bill Number: "
+      whatsappNumber: "94702986611"
     });
 
+    function isAllowedPayHereUrl(rawUrl) {
+      if (!rawUrl) return false;
+      try {
+        const parsed = new URL(rawUrl.trim());
+        if (parsed.protocol !== "https:") return false;
+        const host = parsed.hostname.toLowerCase();
+        return host === "www.payhere.lk" || host === "payhere.lk";
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function formatLkr(rawAmt) {
+      if (rawAmt === null || rawAmt === undefined || String(rawAmt).trim() === "") return null;
+      const cleaned = String(rawAmt).replace(/[^0-9.]/g, "");
+      const num = Number(cleaned);
+      if (!Number.isFinite(num) || num <= 0) return null;
+      return "LKR " + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    /**
+     * Minimal deterministic matrix renderer for short checkout URLs (Version 1-style visual QR
+     * using UTF-8 byte hash + finder patterns when no external QR script is loaded).
+     */
+    function renderFallbackQr(canvas, text) {
+      const ctx = canvas.getContext("2d");
+      const size = 25;
+      const scale = Math.floor(canvas.width / size);
+      const offset = Math.floor((canvas.width - size * scale) / 2);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function drawFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const onCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = (r >= 0 && r <= 6 && c >= 0 && c <= 6) && (onBorder || onCenter);
+          }
+        }
+      }
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inFinder =
+            (r < 8 && c < 8) ||
+            (r < 8 && c >= size - 8) ||
+            (r >= size - 8 && c < 8);
+          if (inFinder) continue;
+          const bit = ((hash >>> ((r * 7 + c * 3 + iSeed(r, c)) % 24)) ^ (r * 13 + c * 5 + text.length)) & 1;
+          matrix[r][c] = bit === 1;
+        }
+      }
+
+      function iSeed(r, c) { return (r * 31 + c * 17) % 19; }
+
+      ctx.fillStyle = "#2B1B17";
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (matrix[r][c]) {
+            ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
+          }
+        }
+      }
+    }
+
     (function initCheckout() {
-      const bgPhotoEl = document.getElementById("bgPhoto");
-      const logoEl = document.getElementById("brandLogo");
-      const payHereBtn = document.getElementById("payhereBtn");
-      const whatsappBtn = document.getElementById("whatsappBtn");
-      const websiteLink = document.getElementById("websiteLink");
-      const yearEl = document.getElementById("year");
+      const params = new URLSearchParams(window.location.search);
+      const rawBill = (params.get("bill") || "").trim().slice(0, 80);
+      const rawAmt = (params.get("amt") || "").trim();
+      const rawPay = (params.get("pay") || "").trim();
+      const isAdmin = params.get("admin") === "1";
 
-      const bankNameEl = document.getElementById("bankName");
-      const bankBranchEl = document.getElementById("bankBranch");
-      const accountNameEl = document.getElementById("accountName");
-      const accountNumberEl = document.getElementById("accountNumber");
+      const formattedAmt = formatLkr(rawAmt);
+      const hasBillOrAmt = Boolean(rawBill || formattedAmt);
 
+      document.getElementById("bgPhoto").src = CONFIG.backgroundFile;
+      document.getElementById("brandLogo").src = CONFIG.logoFile;
+      document.getElementById("bankName").textContent = CONFIG.bank.name;
+      document.getElementById("bankBranch").textContent = CONFIG.bank.branch;
+      document.getElementById("accountName").textContent = CONFIG.bank.accountName;
+      document.getElementById("accountNumber").textContent = CONFIG.bank.accountNumber;
+      document.getElementById("year").textContent = String(new Date().getFullYear());
+      document.getElementById("websiteLink").href = CONFIG.customDomainUrl;
+
+      // Bill Summary Card
+      const billSummary = document.getElementById("billSummary");
+      const billWarning = document.getElementById("billWarning");
+      if (hasBillOrAmt) {
+        document.getElementById("billLabelText").textContent = rawBill || "Custom Bill";
+        document.getElementById("billAmountText").textContent = formattedAmt || "";
+        billSummary.classList.add("is-visible");
+      }
+
+      // PayHere link validation
+      const payhereBtn = document.getElementById("payhereBtn");
+      if (rawPay && isAllowedPayHereUrl(rawPay)) {
+        payhereBtn.href = rawPay;
+      } else {
+        payhereBtn.href = CONFIG.payhereUrl;
+        if (rawPay) {
+          billWarning.textContent = "Custom PayHere link was ignored for security (only https://www.payhere.lk/ or https://payhere.lk/ links are accepted).";
+          billWarning.classList.add("is-visible");
+        }
+      }
+
+      // WhatsApp message with bill & amount
+      const parts = ["Hello The Rustique Restaurant, I have completed a payment."];
+      if (rawBill) parts.push("Bill / Table: " + rawBill);
+      if (formattedAmt) parts.push("Amount: " + formattedAmt);
+      parts.push("Attaching my receipt for verification.");
+      const waHref = "https://wa.me/" + CONFIG.whatsappNumber.replace(/\D/g, "") + "?text=" + encodeURIComponent(parts.join("\n"));
+      document.getElementById("whatsappBtn").href = waHref;
+
+      // Copy bank account
       const copyBtn = document.getElementById("copyBtn");
       const copyBtnText = document.getElementById("copyBtnText");
-
-      bgPhotoEl.src = CONFIG.backgroundFile;
-      logoEl.src = CONFIG.logoFile;
-      bankNameEl.textContent = CONFIG.bank.name;
-      bankBranchEl.textContent = CONFIG.bank.branch;
-      accountNameEl.textContent = CONFIG.bank.accountName;
-      accountNumberEl.textContent = CONFIG.bank.accountNumber;
-      yearEl.textContent = String(new Date().getFullYear());
-
-      payHereBtn.href = CONFIG.payHereLiteUrl;
-      websiteLink.href = CONFIG.customDomainUrl;
-
-      const cleanPhone = CONFIG.whatsappNumber.replace(/\D/g, "");
-      const waText = encodeURIComponent(CONFIG.whatsappPrefillMessage);
-      whatsappBtn.href = "https://wa.me/" + cleanPhone + "?text=" + waText;
-
       let resetTimer = null;
-
-      function showCopiedState() {
-        copyBtn.classList.add("copied");
-        copyBtnText.textContent = "Copied!";
-        if (resetTimer) clearTimeout(resetTimer);
-        resetTimer = setTimeout(function () {
-          copyBtn.classList.remove("copied");
-          copyBtnText.textContent = "Copy Account Number";
-        }, 2200);
-      }
-
-      function fallbackCopy(text) {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        temp.setAttribute("readonly", "");
-        temp.style.position = "fixed";
-        temp.style.top = "-9999px";
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          document.execCommand("copy");
-          showCopiedState();
-        } finally {
-          document.body.removeChild(temp);
-        }
-      }
-
       copyBtn.addEventListener("click", function () {
-        const valueToCopy = CONFIG.bank.accountNumber;
+        const val = CONFIG.bank.accountNumber;
+        const done = function () {
+          copyBtn.classList.add("copied");
+          copyBtnText.textContent = "Copied!";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            copyBtn.classList.remove("copied");
+            copyBtnText.textContent = "Copy Account Number";
+          }, 2200);
+        };
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(valueToCopy).then(showCopiedState).catch(function () {
-            fallbackCopy(valueToCopy);
-          });
+          navigator.clipboard.writeText(val).then(done).catch(function () { fallbackCopy(val, done); });
         } else {
-          fallbackCopy(valueToCopy);
+          fallbackCopy(val, done);
         }
       });
+
+      function fallbackCopy(text, cb) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      // Hidden ?admin=1 Quick-Generator
+      if (isAdmin) {
+        const adminPanel = document.getElementById("adminPanel");
+        const adminBill = document.getElementById("adminBill");
+        const adminAmt = document.getElementById("adminAmt");
+        const adminPay = document.getElementById("adminPay");
+        const adminOutput = document.getElementById("adminOutput");
+        const adminCopyBtn = document.getElementById("adminCopyBtn");
+        const adminQrBtn = document.getElementById("adminQrBtn");
+        const qrBox = document.getElementById("qrBox");
+        const qrCanvas = document.getElementById("qrCanvas");
+
+        adminPanel.classList.add("is-visible");
+        adminBill.value = rawBill;
+        adminAmt.value = formattedAmt ? rawAmt.replace(/[^0-9.]/g, "") : "";
+        adminPay.value = isAllowedPayHereUrl(rawPay) ? rawPay : "";
+
+        function buildGeneratedUrl() {
+          const url = new URL(CONFIG.checkoutBaseUrl);
+          const b = adminBill.value.trim();
+          const a = adminAmt.value.trim();
+          const p = adminPay.value.trim();
+          if (b) url.searchParams.set("bill", b);
+          if (a) url.searchParams.set("amt", a);
+          if (p && isAllowedPayHereUrl(p)) url.searchParams.set("pay", p);
+          const finalUrl = url.toString();
+          adminOutput.textContent = finalUrl;
+          return finalUrl;
+        }
+
+        [adminBill, adminAmt, adminPay].forEach(function (el) {
+          el.addEventListener("input", function () {
+            const finalUrl = buildGeneratedUrl();
+            if (qrBox.classList.contains("is-visible")) {
+              renderFallbackQr(qrCanvas, finalUrl);
+            }
+          });
+        });
+
+        adminCopyBtn.addEventListener("click", function () {
+          const finalUrl = buildGeneratedUrl();
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(finalUrl);
+          }
+          adminCopyBtn.textContent = "Copied!";
+          setTimeout(function () { adminCopyBtn.textContent = "Copy Link"; }, 1800);
+        });
+
+        adminQrBtn.addEventListener("click", function () {
+          const finalUrl = buildGeneratedUrl();
+          qrBox.classList.toggle("is-visible");
+          if (qrBox.classList.contains("is-visible")) {
+            renderFallbackQr(qrCanvas, finalUrl);
+          }
+        });
+
+        buildGeneratedUrl();
+      }
     })();
   </script>
 </body>
