@@ -165,6 +165,11 @@
       z-index: 1;
     }
 
+    /* Admin-only mode hides guest cards & footer so staff only see the generator */
+    body.admin-only .guest-only {
+      display: none !important;
+    }
+
     /* ===== Brand Header ===== */
     .brand-card {
       text-align: center;
@@ -456,7 +461,7 @@
       border-color: rgba(75, 54, 33, 0.4);
     }
 
-    .btn-outline.copied {
+    .btn-outline.copied, .btn-primary.copied {
       background: var(--emerald-bg);
       color: var(--emerald);
       border-color: var(--emerald);
@@ -470,6 +475,17 @@
 
     .btn-whatsapp:hover {
       background: linear-gradient(135deg, #237048 0%, #195637 100%);
+    }
+
+    .btn-email {
+      background: linear-gradient(135deg, #4B3621 0%, #2B1B17 100%);
+      color: var(--cream);
+      border: 1px solid rgba(197, 160, 89, 0.6);
+      box-shadow: 0 8px 18px rgba(43, 27, 23, 0.2);
+    }
+
+    .btn-email:hover {
+      background: linear-gradient(135deg, #5C432A 0%, #38231D 100%);
     }
 
     /* ===== Crisp Card & Wallet Badges ===== */
@@ -556,9 +572,9 @@
     .admin-panel {
       display: none;
       background: rgba(255, 253, 249, 0.97);
-      border: 1.5px dashed var(--gold-deep);
+      border: 1.5px solid var(--gold);
       border-radius: var(--radius-xl);
-      padding: 20px;
+      padding: 22px 20px;
       box-shadow: var(--shadow-lux);
     }
 
@@ -581,7 +597,8 @@
       margin-bottom: 4px;
     }
 
-    .admin-field input {
+    .admin-field input,
+    .admin-field textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -590,6 +607,13 @@
       color: var(--espresso);
       font-family: inherit;
       font-size: 0.88rem;
+    }
+
+    .admin-field textarea {
+      min-height: 98px;
+      resize: vertical;
+      font-size: 0.8rem;
+      line-height: 1.45;
     }
 
     .admin-actions {
@@ -608,6 +632,17 @@
       font-size: 0.78rem;
       word-break: break-all;
       color: var(--espresso);
+    }
+
+    .template-divider {
+      margin: 14px 0 6px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(75, 54, 33, 0.2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold-deep);
     }
 
     .qr-box {
@@ -676,8 +711,8 @@
   <div class="scene-glow" aria-hidden="true"></div>
 
   <main class="shell">
-    <!-- Brand Header + Dynamic Bill Summary -->
-    <header class="brand-card animate-rise delay-1">
+    <!-- Brand Header + Dynamic Bill Summary (Guest Mode Only) -->
+    <header class="brand-card animate-rise delay-1 guest-only">
       <div class="logo-ring">
         <img id="brandLogo" src="IMG_3964_beb93e.jpeg" alt="The Rustique Restaurant Logo" class="logo-img" />
       </div>
@@ -687,11 +722,11 @@
 
       <div id="billSummary" class="bill-summary" aria-live="polite">
         <div class="bill-summary-top">
-          <span>Custom Bill Summary</span>
+          <span>Guest Checkout</span>
           <span>LKR</span>
         </div>
         <div class="bill-summary-main">
-          <span id="billLabelText" class="bill-label">Bill</span>
+          <span id="billLabelText" class="bill-label">Guest</span>
           <span id="billAmountText" class="bill-amount"></span>
         </div>
       </div>
@@ -704,7 +739,7 @@
     </header>
 
     <!-- Option 1: PayHere Redirect -->
-    <section class="card card-featured animate-rise delay-2" aria-labelledby="opt1-title">
+    <section class="card card-featured animate-rise delay-2 guest-only" aria-labelledby="opt1-title">
       <div class="card-top">
         <span class="method-step">01 &middot; Instant Checkout</span>
         <span class="pill">Instant Confirmation</span>
@@ -733,7 +768,7 @@
     </section>
 
     <!-- Option 2: Direct Local Bank Transfer -->
-    <section class="card animate-rise delay-3" aria-labelledby="opt2-title">
+    <section class="card animate-rise delay-3 guest-only" aria-labelledby="opt2-title">
       <div class="card-top">
         <span class="method-step">02 &middot; Bank Transfer</span>
         <span class="pill">0% Fee</span>
@@ -769,12 +804,12 @@
       </button>
 
       <div class="tip-banner">
-        <strong>Kindly note:</strong> Include your <strong>Table Number</strong> or <strong>Bill Number</strong> in the transfer remark for fast verification.
+        <strong>Kindly note:</strong> Include your <strong>Name</strong> in the transfer remark for fast verification.
       </div>
     </section>
 
     <!-- Option 3: WhatsApp Receipt -->
-    <section class="card animate-rise delay-4" aria-labelledby="opt3-title">
+    <section class="card animate-rise delay-4 guest-only" aria-labelledby="opt3-title">
       <div class="card-top">
         <span class="method-step">03 &middot; Receipt Confirmation</span>
         <span class="pill">Fast Check</span>
@@ -791,23 +826,23 @@
     </section>
 
     <!-- Hidden Staff Quick-Generator (?admin=1) -->
-    <section id="adminPanel" class="admin-panel" aria-label="Staff Bill Link Generator">
+    <section id="adminPanel" class="admin-panel animate-rise delay-1" aria-label="Staff Payment Link Generator">
       <div class="card-top">
-        <span class="method-step">Staff Tools</span>
-        <span class="pill">Hidden Mode</span>
+        <span class="method-step">Staff Console</span>
+        <span class="pill">Admin Only</span>
       </div>
-      <h2 class="card-title">Quick Bill Link &amp; QR Generator</h2>
+      <h2 class="card-title">Quick Payment Link &amp; QR Generator</h2>
       <div class="admin-grid">
         <div class="admin-field">
-          <label for="adminBill">Table / Bill Label</label>
-          <input id="adminBill" type="text" placeholder="e.g., Table 2 or Bill #104" />
+          <label for="adminBill">Guest Name</label>
+          <input id="adminBill" type="text" placeholder="e.g., Shehara Perera" />
         </div>
         <div class="admin-field">
           <label for="adminAmt">Amount (LKR)</label>
           <input id="adminAmt" type="number" min="0" step="0.01" placeholder="e.g., 7000" />
         </div>
         <div class="admin-field">
-          <label for="adminPay">PayHere Link (must start with https://www.payhere.lk/ or https://payhere.lk/)</label>
+          <label for="adminPay">PayHere Link (https://www.payhere.lk/ or https://payhere.lk/)</label>
           <input id="adminPay" type="url" placeholder="https://www.payhere.lk/pay/..." />
         </div>
         <div class="admin-actions">
@@ -815,15 +850,30 @@
           <button type="button" id="adminQrBtn" class="btn btn-outline">Toggle QR</button>
         </div>
       </div>
+
       <div id="adminOutput" class="admin-output"></div>
+
       <div id="qrBox" class="qr-box">
         <canvas id="qrCanvas" width="196" height="196"></canvas>
         <span class="caption-note" id="qrCaption">Scan to open checkout</span>
       </div>
+
+      <div class="template-divider">One-Click Guest Templates</div>
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label for="guestTemplateText">Ready Message (WhatsApp / Email Body)</label>
+          <textarea id="guestTemplateText" readonly></textarea>
+        </div>
+        <div class="admin-actions">
+          <a id="sendWhatsAppTemplateBtn" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Send WhatsApp</a>
+          <a id="sendEmailTemplateBtn" class="btn btn-email" href="#">Send Email</a>
+        </div>
+        <button type="button" id="copyTemplateBtn" class="btn btn-outline">Copy Message Text</button>
+      </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer-card animate-rise delay-5">
+    <footer class="footer-card animate-rise delay-5 guest-only">
       <span class="shield-row">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -878,10 +928,6 @@
       return "LKR " + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    /**
-     * Minimal deterministic matrix renderer for short checkout URLs (Version 1-style visual QR
-     * using UTF-8 byte hash + finder patterns when no external QR script is loaded).
-     */
     function renderFallbackQr(canvas, text) {
       const ctx = canvas.getContext("2d");
       const size = 25;
@@ -939,15 +985,39 @@
       }
     }
 
+    function copyToClipboard(text, onDone) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onDone).catch(function () { fallbackCopy(text, onDone); });
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      cb();
+    }
+
     (function initCheckout() {
       const params = new URLSearchParams(window.location.search);
-      const rawBill = (params.get("bill") || "").trim().slice(0, 80);
+      const rawGuest = (params.get("bill") || "").trim().slice(0, 80);
       const rawAmt = (params.get("amt") || "").trim();
       const rawPay = (params.get("pay") || "").trim();
       const isAdmin = params.get("admin") === "1";
 
+      if (isAdmin) {
+        document.body.classList.add("admin-only");
+      }
+
       const formattedAmt = formatLkr(rawAmt);
-      const hasBillOrAmt = Boolean(rawBill || formattedAmt);
+      const hasGuestOrAmt = Boolean(rawGuest || formattedAmt);
 
       document.getElementById("bgPhoto").src = CONFIG.backgroundFile;
       document.getElementById("brandLogo").src = CONFIG.logoFile;
@@ -958,11 +1028,11 @@
       document.getElementById("year").textContent = String(new Date().getFullYear());
       document.getElementById("websiteLink").href = CONFIG.customDomainUrl;
 
-      // Bill Summary Card
+      // Guest Summary Card
       const billSummary = document.getElementById("billSummary");
       const billWarning = document.getElementById("billWarning");
-      if (hasBillOrAmt) {
-        document.getElementById("billLabelText").textContent = rawBill || "Custom Bill";
+      if (hasGuestOrAmt) {
+        document.getElementById("billLabelText").textContent = rawGuest || "Guest";
         document.getElementById("billAmountText").textContent = formattedAmt || "";
         billSummary.classList.add("is-visible");
       }
@@ -979,21 +1049,20 @@
         }
       }
 
-      // WhatsApp message with bill & amount
-      const parts = ["Hello The Rustique Restaurant, I have completed a payment."];
-      if (rawBill) parts.push("Bill / Table: " + rawBill);
-      if (formattedAmt) parts.push("Amount: " + formattedAmt);
-      parts.push("Attaching my receipt for verification.");
-      const waHref = "https://wa.me/" + CONFIG.whatsappNumber.replace(/\D/g, "") + "?text=" + encodeURIComponent(parts.join("\n"));
-      document.getElementById("whatsappBtn").href = waHref;
+      // Guest WhatsApp receipt button
+      const receiptParts = ["Hello The Rustique Restaurant, I have completed a payment."];
+      if (rawGuest) receiptParts.push("Guest Name: " + rawGuest);
+      if (formattedAmt) receiptParts.push("Amount: " + formattedAmt);
+      receiptParts.push("Attaching my receipt for verification.");
+      document.getElementById("whatsappBtn").href =
+        "https://wa.me/" + CONFIG.whatsappNumber.replace(/\D/g, "") + "?text=" + encodeURIComponent(receiptParts.join("\n"));
 
       // Copy bank account
       const copyBtn = document.getElementById("copyBtn");
       const copyBtnText = document.getElementById("copyBtnText");
       let resetTimer = null;
       copyBtn.addEventListener("click", function () {
-        const val = CONFIG.bank.accountNumber;
-        const done = function () {
+        copyToClipboard(CONFIG.bank.accountNumber, function () {
           copyBtn.classList.add("copied");
           copyBtnText.textContent = "Copied!";
           clearTimeout(resetTimer);
@@ -1001,27 +1070,10 @@
             copyBtn.classList.remove("copied");
             copyBtnText.textContent = "Copy Account Number";
           }, 2200);
-        };
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(val).then(done).catch(function () { fallbackCopy(val, done); });
-        } else {
-          fallbackCopy(val, done);
-        }
+        });
       });
 
-      function fallbackCopy(text, cb) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        cb();
-      }
-
-      // Hidden ?admin=1 Quick-Generator
+      // Hidden ?admin=1 Quick-Generator (only staff console visible)
       if (isAdmin) {
         const adminPanel = document.getElementById("adminPanel");
         const adminBill = document.getElementById("adminBill");
@@ -1032,52 +1084,86 @@
         const adminQrBtn = document.getElementById("adminQrBtn");
         const qrBox = document.getElementById("qrBox");
         const qrCanvas = document.getElementById("qrCanvas");
+        const guestTemplateText = document.getElementById("guestTemplateText");
+        const sendWhatsAppTemplateBtn = document.getElementById("sendWhatsAppTemplateBtn");
+        const sendEmailTemplateBtn = document.getElementById("sendEmailTemplateBtn");
+        const copyTemplateBtn = document.getElementById("copyTemplateBtn");
 
         adminPanel.classList.add("is-visible");
-        adminBill.value = rawBill;
+        adminBill.value = rawGuest;
         adminAmt.value = formattedAmt ? rawAmt.replace(/[^0-9.]/g, "") : "";
         adminPay.value = isAllowedPayHereUrl(rawPay) ? rawPay : "";
 
-        function buildGeneratedUrl() {
+        function syncAdminState() {
           const url = new URL(CONFIG.checkoutBaseUrl);
-          const b = adminBill.value.trim();
-          const a = adminAmt.value.trim();
-          const p = adminPay.value.trim();
-          if (b) url.searchParams.set("bill", b);
-          if (a) url.searchParams.set("amt", a);
-          if (p && isAllowedPayHereUrl(p)) url.searchParams.set("pay", p);
+          const guest = adminBill.value.trim();
+          const amtRaw = adminAmt.value.trim();
+          const amtFormatted = formatLkr(amtRaw);
+          const pay = adminPay.value.trim();
+
+          if (guest) url.searchParams.set("bill", guest);
+          if (amtFormatted) url.searchParams.set("amt", amtRaw);
+          if (pay && isAllowedPayHereUrl(pay)) url.searchParams.set("pay", pay);
+
           const finalUrl = url.toString();
           adminOutput.textContent = finalUrl;
+
+          const greeting = guest ? "Hello " + guest + "," : "Hello,";
+          const amountLine = amtFormatted ? "Amount Due: " + amtFormatted : "Payment Link:";
+          const message = [
+            greeting,
+            "",
+            "Here is your secure checkout link for The Rustique Restaurant:",
+            finalUrl,
+            amountLine,
+            "",
+            "You can pay by Card/Apple Pay/Google Pay or Bank of Ceylon transfer (0093011603 - S A Perera). Please include your name in the transfer note."
+          ].join("\n");
+
+          guestTemplateText.value = message;
+
+          // Opens WhatsApp share/picker with pre-filled message
+          sendWhatsAppTemplateBtn.href = "https://wa.me/?text=" + encodeURIComponent(message);
+
+          // Opens default mail app with subject & pre-filled body
+          const subject = encodeURIComponent("Payment Link - The Rustique Restaurant");
+          sendEmailTemplateBtn.href = "mailto:?subject=" + subject + "&body=" + encodeURIComponent(message);
+
+          if (qrBox.classList.contains("is-visible")) {
+            renderFallbackQr(qrCanvas, finalUrl);
+          }
+
           return finalUrl;
         }
 
         [adminBill, adminAmt, adminPay].forEach(function (el) {
-          el.addEventListener("input", function () {
-            const finalUrl = buildGeneratedUrl();
-            if (qrBox.classList.contains("is-visible")) {
-              renderFallbackQr(qrCanvas, finalUrl);
-            }
-          });
+          el.addEventListener("input", syncAdminState);
         });
 
         adminCopyBtn.addEventListener("click", function () {
-          const finalUrl = buildGeneratedUrl();
-          if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(finalUrl);
-          }
-          adminCopyBtn.textContent = "Copied!";
-          setTimeout(function () { adminCopyBtn.textContent = "Copy Link"; }, 1800);
+          const finalUrl = syncAdminState();
+          copyToClipboard(finalUrl, function () {
+            adminCopyBtn.textContent = "Copied!";
+            setTimeout(function () { adminCopyBtn.textContent = "Copy Link"; }, 1800);
+          });
+        });
+
+        copyTemplateBtn.addEventListener("click", function () {
+          copyToClipboard(guestTemplateText.value, function () {
+            copyTemplateBtn.textContent = "Message Copied!";
+            setTimeout(function () { copyTemplateBtn.textContent = "Copy Message Text"; }, 1800);
+          });
         });
 
         adminQrBtn.addEventListener("click", function () {
-          const finalUrl = buildGeneratedUrl();
+          const finalUrl = syncAdminState();
           qrBox.classList.toggle("is-visible");
           if (qrBox.classList.contains("is-visible")) {
             renderFallbackQr(qrCanvas, finalUrl);
           }
         });
 
-        buildGeneratedUrl();
+        syncAdminState();
       }
     })();
   </script>
